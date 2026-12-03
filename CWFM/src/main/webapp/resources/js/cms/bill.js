@@ -388,7 +388,15 @@ async function saveBtn() {
        //     return;
        // }
         // 4. Only now submit the bill.
-        console.log("All validations passed. Submitting bill...");
+        
+         const hrChecklistValid = validateHrChecklist();
+
+        console.log("HR Checklist validation:", hrChecklistValid);
+
+        if (!hrChecklistValid) {
+            errorTabs.push("HR Checklist");
+        }
+        
 
         // 2. Stop if any existing validation fails.
         if (errorTabs.length > 0) {
@@ -399,7 +407,7 @@ async function saveBtn() {
             hideLoader();
             return;
         }
-
+console.log("All validations passed. Submitting bill...");
         submitBillVerification();
 
     } catch (error) {
@@ -1850,3 +1858,61 @@ function displayCsvInNewTab(csvText, newTab, fileName) {
     newTab.document.write(html);
     newTab.document.close();
 }
+
+
+
+function validateHrChecklist() {
+
+    let isValid = true;
+
+    // Clear previous validation borders
+    $("#tab4 .checklist-row").find(
+        ".statusValue, .valid-upto-input"
+    ).css("border", "");
+
+    $("#tab4 .checklist-row").each(function () {
+
+        const row = $(this);
+
+        // 1. Status validation - mandatory for every row
+        const status = row.find(".statusValue");
+
+        if (!status.val() || status.val().trim() === "") {
+
+            status.css("border", "1px solid red");
+
+            isValid = false;
+
+            return;
+        }
+
+        // 2. Check whether Valid Upto field exists
+        const validUpto = row.find(".valid-upto-input");
+
+        // 3. Validate date only when the field exists
+        //    AND selected status is YES
+        if (validUpto.length > 0) {
+
+            const selectedStatus = status
+                .find("option:selected")
+                .text()
+                .trim()
+                .toLowerCase();
+
+            if (selectedStatus === "yes") {
+
+                if (!validUpto.val() ||
+                    validUpto.val().trim() === "") {
+
+                    validUpto.css("border", "1px solid red");
+
+                    isValid = false;
+                }
+            }
+        }
+
+    });
+
+    return isValid;
+}
+

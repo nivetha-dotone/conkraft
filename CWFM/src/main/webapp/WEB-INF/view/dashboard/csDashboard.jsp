@@ -882,6 +882,51 @@ display: flex;
 }
 
 }
+
+/* Pending Bills Modal */
+.pending-bills-modal {
+    width: 95%;
+    max-width: 1400px;
+    height: 85vh;
+}
+
+.pending-bills-body {
+    overflow: auto;
+    max-height: 70vh;
+}
+
+/* Table Styling */
+.pending-bills-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+.pending-bills-table th,
+.pending-bills-table td {
+    padding: 12px;
+    border: 1px solid #d9d9d9;
+    text-align: center;
+    vertical-align: middle;
+    word-wrap: break-word;
+}
+
+.pending-bills-table th {
+    background: #f5f5f5;
+    font-weight: 600;
+    top: 0;
+    z-index: 2;
+}
+/* Column Widths */
+
+/* Transaction ID */
+.pending-bills-table th:nth-child(1),
+.pending-bills-table td:nth-child(1) {
+    width: 14%;
+    white-space: nowrap;
+}
+
+
 </style>
 
 
@@ -1440,8 +1485,11 @@ display: flex;
     <div class="kpi-content">
       <div class="icon-bg orange"><i class="fa-solid fa-file-invoice-dollar icon"></i></div>
       <div class="kpi-text">
-        <div class="lbl">PENDING BILLS</div>
-        <div class="num">${dashboard.pendingBills}</div>
+       <%--  <div class="lbl">PENDING BILLS</div>
+        <div class="num">${dashboard.pendingBills}</div> --%>
+        <c:set var="licenseCount" value="${fn:length(dashboard.pendingBillsList)}" />
+        <div class="lbl"><a href="javascript:void(0)" onclick="openPendingBillsModalPopup()">PENDING BILLS</a></div>
+        <div class="num">${licenseCount}</div>
         <div class="trend">Across all sites</div>
       </div>
     </div>
@@ -1546,6 +1594,66 @@ display: flex;
       </c:choose>
     </div>
   </div>
+</div>
+
+<div id="pendingBillsModal" class="modal-overlay">
+    <div class="modal-box pending-bills-popup">
+
+        <div class="modal-header">
+            <span>All Pending Bills</span>
+            <span class="close-btn" onclick="closePendingBillsModalPopup()">✖</span>
+        </div>
+
+        <div class="modal-body pending-bills-content">
+
+            <c:choose>
+                <c:when test="${not empty dashboard.pendingBillsList}">
+
+                    <div class="pending-bills-table-wrapper">
+
+                        <table class="expiry-table pending-bills-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Transaction ID</th>
+                                    <th>Unit Name</th>
+                                    <th>Contractor Name</th>
+                                    <th>Work Order Number</th>
+                                    <th>Start Date</th>
+                                    <th>End Date</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <c:forEach var="item" items="${dashboard.pendingBillsList}">
+                                    <tr>
+                                        <td>${item.transactionId}</td>
+                                        <td>${item.unitName}</td>
+                                        <td>${item.contractorName}</td>
+                                        <td>${item.workorderNumber}</td>
+                                        <td>${item.startDate}</td>
+                                        <td>${item.endDate}</td>
+                                    </tr>
+                                </c:forEach>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </c:when>
+
+                <c:otherwise>
+                    <div class="empty-state">
+                        No Pending Bills Found
+                    </div>
+                </c:otherwise>
+
+            </c:choose>
+
+        </div>
+
+    </div>
 </div>
 
 <div class="modal fade"

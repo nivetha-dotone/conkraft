@@ -193,6 +193,14 @@ public class DashboardDTO {
 	private List<BlackliestedGPDTO> blackliestedGPList;
 
 	
+	public List<PendingBillsDTO> getPendingBillsList() {
+		return pendingBillsList;
+	}
+
+	public void setPendingBillsList(List<PendingBillsDTO> pendingBillsList) {
+		this.pendingBillsList = pendingBillsList;
+	}
+
 	private int pendingBills;
 
 	public int getPendingBills() {
@@ -303,5 +311,5 @@ public class DashboardDTO {
 	        List<ContractorComplianceScoreDTO> complianceScores) {
 	    this.complianceScores = complianceScores;
 	}
-	
+	private List<PendingBillsDTO> pendingBillsList;
 }

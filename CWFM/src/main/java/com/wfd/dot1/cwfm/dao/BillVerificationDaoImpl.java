@@ -1017,7 +1017,7 @@ public int saveWageCostReport(
 	    if (rows == null || rows.isEmpty()) {
 	        return;
 	    }
-
+	    try {
 	    List<String> columns = new ArrayList<>(WAGE_REPORT_DB_COLUMNS);
 	    columns.add("UpdatedBy");
 
@@ -1058,5 +1058,10 @@ public int saveWageCostReport(
 	            return rows.size();
 	        }
 	    });
-	}
+	}  catch (Exception e) {
+        throw new RuntimeException(
+                "Error while inserting wage cost report rows: "
+                        + e.getMessage(), e);
+    }
+}
 }

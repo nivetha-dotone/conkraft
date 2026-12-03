@@ -25,6 +25,7 @@ import com.wfd.dot1.cwfm.dto.GatepassExpiryDTO;
 import com.wfd.dot1.cwfm.dto.LLLicensesDTO;
 import com.wfd.dot1.cwfm.dto.LicensesDTO;
 import com.wfd.dot1.cwfm.dto.PEContractorDTO;
+import com.wfd.dot1.cwfm.dto.PendingBillsDTO;
 import com.wfd.dot1.cwfm.dto.PlantWorkmenDTO;
 import com.wfd.dot1.cwfm.dto.PvcTypeDTO;
 import com.wfd.dot1.cwfm.dto.WCDTO;
@@ -367,10 +368,18 @@ public class DashboardDaoImpl implements DashboardDao {
 //        String sql = "select count(*) as PendingBills from CMSWageCostWorkFlow wc where Status=3 and wc.UnitId  IN (SELECT TRY_CAST(value AS INT)  FROM STRING_SPLIT(?, ','))"
 //        		 + "AND wc.ContractorId  IN (SELECT TRY_CAST(value AS INT)  FROM STRING_SPLIT(?, ','))";
     	 //String sql = "EXEC GetPendingBills ?, ?";
-        jdbcTemplate.query(sql, rs -> {
-           
-                dashboard.setPendingBills(rs.getInt("PendingBills"));
-        }, peIds, contIds);
+    	 List<PendingBillsDTO> list = jdbcTemplate.query(sql, (rs, rowNum) -> {
+    		 PendingBillsDTO dto = new PendingBillsDTO();
+             dto.setTransactionId(rs.getString("Transactionid"));
+             dto.setUnitName(rs.getString("UnitName"));
+             dto.setContractorName(rs.getString("ContractorName"));
+             dto.setWorkorderNumber(rs.getString("WorkorderNumber"));
+             dto.setStartDate(rs.getString("StartDate"));
+             dto.setEndDate(rs.getString("EndDate"));
+             return dto;
+         }, peIds,contIds);
+
+         dashboard.setPendingBillsList(list);
     }
     public String workOrderCompliance() {
 	    return QueryFileWatcher.getQuery("DASHBOARD_LOAD_WORKORDER_COMPLIANCE");

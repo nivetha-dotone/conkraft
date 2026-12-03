@@ -55,4 +55,10 @@ function openBlackListGPModalPopup() {
 }
 function closeblacklistedGPModalPopup() {
   document.getElementById("blacklistedGPModal").style.display = "none";
+}	
+function openPendingBillsModalPopup() {
+  document.getElementById("pendingBillsModal").style.display = "flex";
+}
+function closePendingBillsModalPopup() {
+  document.getElementById("pendingBillsModal").style.display = "none";
 }		
